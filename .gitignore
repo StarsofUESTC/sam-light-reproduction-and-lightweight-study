@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+checkpoints/*.pth
+!checkpoints/.gitkeep
+.vscode/
+.idea/
+*.swp
+.DS_Store
+output_*.png
+*.jpg
