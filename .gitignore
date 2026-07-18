@@ -8,3 +8,5 @@ checkpoints/*.pth
 .DS_Store
 output_*.png
 *.jpg
+.venv/
+Miniconda3-latest-Linux-x86_64.sh
