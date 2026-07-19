@@ -33,6 +33,33 @@ class LightweightSAM(nn.Module):
         sam = sam_model_registry["vit_b"](checkpoint=checkpoint_path)
         self.prompt_encoder = sam.prompt_encoder
         self.mask_decoder = sam.mask_decoder
+
+        print("=" * 40)
+        print("诊断：权重加载后参数统计")
+        print("-" * 40)
+        # 检查提示编码器
+        pe_params = list(self.prompt_encoder.parameters())
+        if len(pe_params) > 0:
+            w = pe_params[0]
+            print(f"提示编码器首个权重: shape={w.shape}, mean={w.mean().item():.6f}, std={w.std().item():.6f}")
+        else:
+            print("警告：提示编码器没有参数！")
+        # 检查掩码解码器
+        md_params = list(self.mask_decoder.parameters())
+        if len(md_params) > 0:
+            w = md_params[0]
+            print(f"掩码解码器首个权重: shape={w.shape}, mean={w.mean().item():.6f}, std={w.std().item():.6f}")
+        else:
+            print("警告：掩码解码器没有参数！")
+        # 检查图像编码器
+        ie_params = list(self.image_encoder.parameters())
+        if len(ie_params) > 0:
+            w = ie_params[0]
+            print(f"图像编码器首个权重: shape={w.shape}, mean={w.mean().item():.6f}, std={w.std().item():.6f}")
+        else:
+            print("警告：图像编码器没有参数！")
+        print("=" * 40)
+
         for p in self.prompt_encoder.parameters(): p.requires_grad = False
         for p in self.mask_decoder.parameters(): p.requires_grad = False
 
